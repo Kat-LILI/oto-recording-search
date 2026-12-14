@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#111111">
+  <title>오토 3.5.1 · 녹음 검색</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css?v=351-r2">
+  <link rel="stylesheet" href="/static/studio.css?v=351-r2">
+  <script src="/static/clips.js?v=351-r2" defer></script>
+  <script src="/static/app.js?v=351-r2" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 8h15l-4-4m5 12H5l4 4"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M16 3l3 3-3 3m3-3H8a5 5 0 0 0-5 5v2m5 8-3-3 3-3m-3 3h11a5 5 0 0 0 5-5v-2"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5zm4 4h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 78 34">
+      <g fill="currentColor" fill-rule="evenodd">
+        <path d="M13 7a13 13 0 1 0 .01 0M13 14a6 6 0 1 1-.01 0M65 7a13 13 0 1 0 .01 0M65 14a6 6 0 1 1-.01 0"/>
+        <path d="M33 1h8v7h8v7h-8v7c0 4 3 5 8 3v7c-9 3-16 0-16-9v-8h-5V8h5Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 1 1 4 2.4c-1.1.6-1.4 1.1-1.4 2M12 17v.1"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4c0 1 .5 2 2 2h12c1.5 0 2-1 2-2v-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h3v14H6zm9 0h3v14h-3z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M8 2 4 6l4 4M5 6h8a8 8 0 1 1-7 12M14 10h-4v3h2a2 2 0 0 1 0 4h-2"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="m16 2 4 4-4 4m3-4h-8a8 8 0 1 0 7 12M14 10h-4v3h2a2 2 0 0 1 0 4h-2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v.1m-1.5 4H12V17m-1.5 0h3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+  </svg>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="mobile">
+    <button id="open-library" class="icon-button" aria-label="녹음 보관함 열기" aria-controls="library" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <svg class="logo" role="img" aria-label="오토"><use href="#i-brand"/></svg>
+    <button class="icon-button" data-upload aria-label="녹음 올리기"><svg class="icon"><use href="#i-plus"/></svg></button>
+  </header>
+  <div id="shade" hidden></div>
+  <aside id="library" aria-labelledby="library-heading">
+    <div class="brand-row">
+      <button class="brand" id="home" aria-label="오토 처음 화면">
+        <svg class="logo" aria-hidden="true"><use href="#i-brand"/></svg>
+        <span>회의 녹음 검색</span>
+      </button>
+      <button id="close-library" class="icon-button" aria-label="보관함 닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <button class="button dark sidebar-upload" data-upload><svg class="icon"><use href="#i-plus"/></svg>새 녹음 올리기</button>
+    <button id="open-clips" class="open-clips"><svg class="icon"><use href="#i-bookmark"/></svg>발언 모음 <span id="clip-count">0</span></button>
+    <div class="list-header">
+      <h2 id="library-heading">녹음 보관함 <span id="count"></span></h2>
+      <button id="refresh" class="icon-button" title="목록 새로고침" aria-label="목록 새로고침"><svg class="icon"><use href="#i-refresh"/></svg></button>
+    </div>
+    <label class="filter" id="library-filter" hidden><svg class="icon"><use href="#i-search"/></svg>
+      <input id="filter-records" type="search" autocomplete="off" placeholder="파일 이름으로 찾기" aria-label="파일 이름으로 찾기">
+    </label>
+    <div class="list-scroll">
+      <p id="list-note">녹음 목록을 불러오고 있어요.</p>
+      <ul id="recordings"></ul>
+    </div>
+    <footer class="aside-footer">
+      <button id="open-guide" class="guide-button"><svg class="icon"><use href="#i-question"/></svg>이용 안내</button>
+      <div id="health" role="status">연결 확인 중</div>
+    </footer>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <input id="audio-file" type="file" accept=".m4a,.mp3,.wav,.aac,.flac,.ogg,audio/mp4,audio/x-m4a,audio/mpeg,audio/wav,audio/x-wav,audio/aac,audio/flac,audio/ogg" hidden>
+    <div class="content">
+      <header class="edition">
+        <div><strong id="place">연결 확인 중</strong><span>오토 3.5.1</span></div>
+        <div><span class="fmt">M4A 포함 6종 · 최대 60분</span><button type="button" id="room-exit" hidden>로그아웃</button></div>
+      </header>
+      <div id="error" role="alert" hidden>
+        <svg class="icon"><use href="#i-warning"/></svg>
+        <div class="error-body"><strong id="error-text"></strong><span id="error-id"></span></div>
+        <button class="icon-button" id="hide-error" aria-label="오류 안내 닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <section id="welcome" aria-labelledby="welcome-heading">
+        <h1 id="welcome-heading">회의에서 그 말, 어디쯤 나왔지?</h1>
+        <p>질문으로 발언을 찾고, 원음에서 확인하세요.</p>
+        <div id="quick-start" hidden>
+          <button id="resume" class="recent"><svg class="icon"><use href="#i-wave"/></svg><span><small>최근 녹음</small><strong id="recent-title"></strong></span><svg class="icon"><use href="#i-next"/></svg></button>
+          <button id="compare-home" class="button dark"><svg class="icon"><use href="#i-compare"/></svg>녹음 비교하기</button>
+        </div>
+        <div id="drop-zone">
+          <svg class="illustration" viewBox="0 0 238 94" aria-hidden="true">
+            <g fill="none" stroke-linecap="round">
+              <path stroke="#c4c4c4" stroke-width="3" d="M4 44v2m7-6v10m7-14v18m7-12v6m7-13v20m7-27v34m7-40v46m7-39v32m7-22v12m7-22v32m7-42v52m7-40v28m7-23v18m63-16v14m7-24v34m7-44v54m7-43v32m7-21v10m7-25v40m7-33v26m7-32v38m7-26v14m7-20v26m7-17v8m7-10v12m7-7v2"/>
+              <circle cx="119" cy="44" r="31" fill="white" stroke="currentColor" stroke-width="4"/>
+              <path stroke="currentColor" stroke-width="6" d="m142 67 17 17"/>
+              <path stroke="currentColor" stroke-width="3.5" d="M98 42v4m7-10v16m7-24v32m7-23v14m7-28v42m7-32v22m7-14v6"/>
+            </g>
+          </svg>
+          <h2>녹음 파일을 여기에 놓으세요</h2>
+          <p id="constraints"><span>M4A · MP3 · WAV · AAC · FLAC · OGG</span><span>한국어 녹음 · 최대 60분 · 100 MiB</span></p>
+          <button class="button dark choose" data-upload aria-describedby="constraints"><svg class="icon"><use href="#i-upload"/></svg>파일 선택</button>
+        </div>
+        <section class="try-files" aria-label="연습용 합성 녹음">
+          <div><strong>예시로 해보기</strong><span>합성 음성</span></div>
+          <div class="picker">
+            <button type="button" data-pick="calendar" disabled>일정이 바뀐 통화 <small>0:32</small></button>
+            <button type="button" data-pick="exhibit" disabled>전시 준비 회의 <small>2:00</small></button>
+          </div>
+        </section>
+        <p class="retention"><svg class="icon"><use href="#i-clock"/></svg><span id="storage-hint">개인정보가 없는 녹음으로 시험하세요.</span></p>
+      </section>
+
+      <section id="workspace" hidden aria-labelledby="name">
+        <div class="recording-head">
+          <div>
+            <h1 id="name" tabindex="-1"></h1>
+            <p id="metadata"></p>
+          </div>
+          <div class="record-actions">
+            <button class="icon-button clips-mini" aria-label="발언 모음 열기" title="발언 모음 열기" id="clips-mini"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+            <button class="icon-button" title="처리 정보" aria-label="처리 정보" id="open-info" disabled><svg class="icon"><use href="#i-info"/></svg></button>
+            <button class="icon-button" title="녹음 삭제" aria-label="녹음 삭제" id="delete" disabled><svg class="icon"><use href="#i-delete"/></svg></button>
+          </div>
+        </div>
+        <section id="pending" aria-live="polite">
+          <div id="pending-icon"></div>
+          <h2 id="pending-title"></h2>
+          <p id="pending-message"></p>
+          <button id="retry" class="button light" hidden>다시 불러오기</button>
+        </section>
+
+        <div id="ready" hidden>
+          <section aria-label="원음 플레이어" class="player">
+            <audio id="player" preload="metadata"></audio>
+            <div class="transport">
+              <button id="back" class="icon-button" aria-label="5초 뒤로" title="5초 뒤로"><svg class="icon"><use href="#i-back"/></svg></button>
+              <button id="play" class="icon-button" aria-label="재생"><svg class="icon"><use href="#i-play"/></svg></button>
+              <button id="forward" class="icon-button" aria-label="5초 앞으로" title="5초 앞으로"><svg class="icon"><use href="#i-forward"/></svg></button>
+            </div>
+            <div class="timeline">
+              <div id="wave">
+                <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <clipPath id="played"><rect id="elapsed" width="0" height="60"/></clipPath>
+                    <path id="peaks" stroke-linecap="round" stroke-width="3.7"/>
+                  </defs>
+                  <use href="#peaks" stroke="#aaaaaa"/>
+                  <use href="#peaks" stroke="currentColor" clip-path="url(#played)" id="played-peaks"/>
+                </svg>
+                <div id="markers"></div>
+                <div id="cursor"></div>
+                <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="재생 위치">
+              </div>
+              <div class="times"><span id="now">00:00</span><span id="duration">00:00</span></div>
+            </div>
+            <label class="speed" title="재생 속도">
+              <select id="speed" aria-label="재생 속도">
+                <option value="0.75">0.75×</option><option value="1" selected>1×</option>
+                <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+              </select>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </label>
+          </section>
+
+          <div class="scope-line">
+            <div id="scope-tabs" role="group" aria-label="검색 범위">
+              <button id="single" aria-pressed="true">이 녹음만</button>
+              <button id="compare" aria-pressed="false" aria-haspopup="dialog"><svg class="icon"><use href="#i-compare"/></svg><span id="compare-label">녹음 비교</span></button>
+            </div>
+            <button type="button" id="schedule" title="날짜와 시간, 마감 관련 발언 찾기"><svg class="icon"><use href="#i-clock"/></svg>일정 모아보기</button>
+            <span id="source-badge"></span>
+          </div>
+          <form id="search-form" role="search">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="question" type="text" autocomplete="off" maxlength="300" aria-label="녹음에 질문하기" placeholder="이 녹음에서 어떤 말을 찾고 있나요?" required>
+            <button id="clear" type="button" class="icon-button" aria-label="질문 지우기" hidden><svg class="icon"><use href="#i-close"/></svg></button>
+            <button id="search" class="button dark" type="submit">검색</button>
+          </form>
+          <div class="ask-examples" id="ask-examples">
+            <span>예시</span>
+            <button type="button">발표 자료 최종본은 언제까지 내야 해?</button>
+            <button type="button">시연 영상은 몇 분?</button>
+            <button type="button">다음 회의는 어디에서 해?</button>
+          </div>
+          <div class="panel-nav">
+            <div role="tablist" aria-label="발언 보기">
+              <button role="tab" aria-selected="true" aria-controls="results" id="results-tab">검색 결과<span id="match-count"></span></button>
+              <button role="tab" aria-selected="false" aria-controls="transcript" id="transcript-tab" tabindex="-1">전체 받아쓰기</button>
+            </div>
+            <span id="search-info"></span>
+            <button id="jump" hidden><svg class="icon"><use href="#i-target"/></svg>현재 위치</button>
+          </div>
+          <section id="results" role="tabpanel" aria-labelledby="results-tab" tabindex="0">
+            <div id="result-note" class="blank">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <h2 id="result-title">궁금한 내용을 질문해 보세요</h2>
+              <p id="result-description">일반 질문은 최대 3개, 일정 모아보기는 시간순으로 모든 일정 후보를 보여드려요.</p>
+            </div>
+            <div id="schedule-filters" role="group" aria-label="일정 유형" hidden>
+              <button type="button" id="filter-all">전체 일정</button>
+              <button type="button" id="filter-due">마감</button>
+              <button type="button" id="filter-change">변경·거절·취소</button>
+              <button type="button" id="filter-cancel">취소만</button>
+            </div>
+            <p id="schedule-note" hidden></p>
+            <ol id="matches"></ol>
+          </section>
+          <section id="transcript" role="tabpanel" aria-labelledby="transcript-tab" tabindex="0" hidden>
+            <div class="transcript-bar"><p class="transcript-hint">문장을 누르면 원음을 재생해요. 자동 받아쓰기는 틀릴 수 있어요.</p>
+              <label class="filter"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="find-line" autocomplete="off" aria-label="받아쓰기에서 찾기" placeholder="받아쓰기에서 찾기"></label>
+            </div>
+            <p id="line-result" role="status" hidden></p>
+            <ol id="segments"></ol>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="drag" hidden><svg class="icon"><use href="#i-upload"/></svg>파일을 놓으면 녹음을 올려요</div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="sr-only" id="announce" role="status"></div>
+
+  <dialog id="pick" aria-labelledby="pick-title">
+    <form method="dialog" class="dialog-head">
+      <h2 id="pick-title">비교할 녹음 선택</h2>
+      <button class="icon-button" aria-label="선택 창 닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </form>
+    <p id="pick-description">2~5개를 고르면 같은 질문으로 각 녹음에서 가장 가까운 발언을 찾아요.</p>
+    <div id="pick-list"></div>
+    <div class="actions"><span id="pick-count" role="status"></span><button id="pick-use" class="button dark">선택 완료</button></div>
+  </dialog>
+  <dialog id="clips" aria-labelledby="clips-title">
+    <form method="dialog" class="dialog-head">
+      <h2 id="clips-title">발언 모음</h2>
+      <button class="icon-button" aria-label="발언 모음 닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </form>
+    <p>발언을 누르면 원음을 들어요. 메모와 확인 표시는 새로고침하면 사라지니 텍스트로 저장해 주세요.</p>
+    <ol id="clip-list" aria-live="polite"></ol>
+    <div class="actions"><span id="clip-info"></span><button class="button dark" id="download-clips"><svg class="icon"><use href="#i-download"/></svg>텍스트 저장</button></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide-title">오토 이용 안내</h2>
+      <button class="icon-button" aria-label="안내 닫기" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+    </form>
+    <dl>
+      <dt>녹음 올리기</dt>
+      <dd>사용 권한이 있는 한국어 녹음을 한 번에 하나씩 올려 주세요. 한 파일당 최대 60분, 100 MiB까지 가능해요. M4A(AAC 또는 ALAC), MP3, WAV, AAC(ADTS), FLAC, OGG를 지원해요.</dd>
+      <dt>처리 시간과 재생</dt>
+      <dd>긴 녹음은 처리에 몇 분 이상 걸릴 수 있어요. 처리 중에도 다른 녹음을 열 수 있어요. M4A, AAC, FLAC, OGG는 재생을 위해 WAV로 변환해요.</dd>
+      <dt>발언 찾기</dt>
+      <dd>검색이 가능해지면 한 가지씩 질문해 보세요. 답을 뒷받침할 발언을 찾지 못하면 결과를 표시하지 않아요.</dd>
+      <dt>일정 모아보기</dt>
+      <dd>일정 모아보기를 누르면 날짜와 시각이 나온 발언을 녹음 순서로 모아요. 마감, 변경·거절·취소, 취소만 버튼으로 좁힐 수 있어요. 앞뒤 발언을 눌러 실제로 바뀐 내용인지 들어보세요. 잘못 인식하거나 놓친 일정이 있을 수 있어요.</dd>
+      <dt>원음 확인하기</dt>
+      <dd>결과를 누르면 발언 직전부터 들을 수 있어요. 파형으로 위치를 조절하거나 전체 받아쓰기에서 문장을 눌러보세요.</dd>
+      <dt>바뀐 내용 비교하기</dt>
+      <dd>녹음 비교에서 2~5개를 고른 뒤 질문해 보세요. 듣기를 누르면 그 파일로 바뀌어요. 일정 모아보기는 녹음마다 첫 후보만 보여줘요. 더 찾기를 누르면 해당 녹음의 후보 전체가 열려요.</dd>
+      <dt>발언 다시 쓰기</dt>
+      <dd>반복 버튼으로 해당 구간만 다시 듣고, 책갈피로 이 탭에 발언을 모아요. 내려받는 텍스트에는 파일 이름, 시각, 자동 받아쓰기와 내 메모가 들어가요. 메모와 확인 표시는 새로고침하면 지워져요. 녹음이 만료되거나 삭제되면 책갈피도 더는 열 수 없어요.</dd>
+      <dt>녹음 관리하기</dt>
+      <dd>같은 보관함에 접속하면 저장된 녹음을 볼 수 있어요. 개인정보가 들어 있는 음성은 올리지 마세요. 녹음은 보관함에서 직접 지울 수 있어요.</dd>
+    </dl>
+    <div class="diagnostic">
+      <p>파일이 손상됐을 때의 동작을 확인하려면 36바이트짜리 시험 파일을 전송하세요. 내 녹음은 사용하지 않아요.</p>
+      <button id="check-input" class="button light"><svg class="icon"><use href="#i-warning"/></svg>손상 파일로 입력 검사</button>
+    </div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <form method="dialog" class="dialog-head">
+      <h2 id="info-title">처리 정보</h2>
+      <button class="icon-button" aria-label="정보 닫기" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+    </form>
+    <dl id="facts"></dl>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form method="dialog">
+      <h2 id="confirm-title">녹음을 삭제할까요?</h2>
+      <p id="confirm-file"></p>
+      <p id="confirm-message">원음과 받아쓰기, 검색 데이터가 함께 삭제돼요. 삭제한 뒤에는 되돌릴 수 없어요.</p>
+      <div class="actions">
+        <button value="cancel" class="button light" autofocus>취소</button>
+        <button value="remove" class="button danger">삭제</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

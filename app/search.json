@@ -1,0 +1,1 @@
+{"context": 0.26, "lexical": 0.045, "threshold": 0.826, "margin": 0.038, "question_penalty": 0.016, "fact_bonus": 0.022, "person_penalty": 0.038, "value_floor": 0.815}

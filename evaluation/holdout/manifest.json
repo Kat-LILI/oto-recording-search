@@ -1,0 +1,127 @@
+{
+  "origin": "https://www.openslr.org/113/",
+  "license": "CC BY-NC 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "archives_sha256": {
+    "label.tgz": "63c3f8ffa6976307a732689d6c5be7b2db4ec20f14bf276faf98c886add0d24b",
+    "sound.tgz": "62809cbc76651c857f0d1042f7d8678eb53eaf070bd19c91430a4db5b4eb2e30"
+  },
+  "dataset_version": "oto-seoul-holdout-v1",
+  "questions_sha256": {
+    "holdout": "60f5ac01b81484ae9435d9d3a317df2722673d6a43151c21c317fb872afc9da6"
+  },
+  "clips": {
+    "holdout01.wav": {
+      "source": "s14m23m6",
+      "begin": 423.5,
+      "duration": 124,
+      "topic": "스마트폰을 쓰는 일상",
+      "flac_sha256": "dc215091ff192ebc0b5153f7ec1ca269ec566a84c7aae9e06433f564be1127a7",
+      "wav_sha256": "533142786992cf9089936418260d430cb13824b59eb5a995f621dc39ea47ad7d",
+      "intervals": [
+        [
+          595,
+          599
+        ],
+        [
+          654,
+          659
+        ],
+        [
+          693,
+          697
+        ],
+        [
+          721,
+          725
+        ],
+        null,
+        null
+      ]
+    },
+    "holdout02.wav": {
+      "source": "s20f24f2",
+      "begin": 82,
+      "duration": 133,
+      "topic": "주말 활동과 집안일",
+      "flac_sha256": "b5d0e4b05da80ecc4cbc3bfbac7bd0265c21d818f62a8f19ea112107ded8aa5d",
+      "wav_sha256": "9b07dff07a310274fa5c2b5664d7e1b490c61ea6fa59069acfa24c4114ed8943",
+      "intervals": [
+        [
+          69,
+          75
+        ],
+        [
+          112,
+          117
+        ],
+        [
+          136,
+          140
+        ],
+        [
+          180,
+          180
+        ],
+        null,
+        null
+      ]
+    },
+    "holdout03.wav": {
+      "source": "s27f32f6",
+      "begin": 307.2,
+      "duration": 131,
+      "topic": "영화 감상과 원작 해석",
+      "flac_sha256": "dc8d013eb2e12bcd94cc5bcb4310f9388f0e8cad442174e27ebca2e15295a790",
+      "wav_sha256": "d557801a52eb550301d067861e29b16273e80a39eaa08589bcbb0db8ddf93628",
+      "intervals": [
+        [
+          224,
+          226
+        ],
+        [
+          244,
+          248
+        ],
+        [
+          262,
+          262
+        ],
+        [
+          289,
+          291
+        ],
+        null,
+        null
+      ]
+    },
+    "holdout04.wav": {
+      "source": "s35m43f2",
+      "begin": 276.3,
+      "duration": 125,
+      "topic": "실내외 자전거 타기",
+      "flac_sha256": "020003b3a53afaeb689141d4edf5f5796bdba020d1829f2377fccb9b83333860",
+      "wav_sha256": "6f1f33904061e15703d4e657644f5d088bf6c7293049f36b5df49e77b215d6c3",
+      "intervals": [
+        [
+          333,
+          337
+        ],
+        [
+          347,
+          351
+        ],
+        [
+          389,
+          391
+        ],
+        [
+          409,
+          414
+        ],
+        null,
+        null
+      ]
+    }
+  }
+}

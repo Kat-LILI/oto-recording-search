@@ -1,0 +1,3 @@
+FROM oto-local:3.5.1
+HEALTHCHECK --interval=20s --timeout=4s --start-period=120s --retries=3 CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/room/internal', timeout=3).close()"
+CMD ["python","-m","app.classroom"]

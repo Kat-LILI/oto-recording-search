@@ -1,0 +1,24 @@
+{"file": "holdout01.wav", "question": "연락할 때 전화 통화보다 더 자주 쓰는 수단이 뭐야?", "start": 21.869, "end": 25.615, "evidence": "메신저로 연락한다."}
+{"file": "holdout01.wav", "question": "전날 침대에 누워서 어디로 가는 길을 찾아봤어?", "start": 63.954, "end": 68.956, "evidence": "한양대학교에 가는 길."}
+{"file": "holdout01.wav", "question": "친구들 생일을 일일이 외우지 않아도 되는 이유가 뭐야?", "start": 95.627, "end": 101.658, "evidence": "페이스북에 등록된 친구의 생일이 일정표에 자동으로 들어간다."}
+{"file": "holdout01.wav", "question": "피자를 시킬 때 매장에 전화하지 않아도 되는 건 왜야?", "start": 115.681, "end": 122.027, "evidence": "휴대전화의 배달 앱에서 원하는 메뉴를 골라 주문할 수 있다."}
+{"file": "holdout01.wav", "question": "피자를 배달시키려면 최소 얼마를 주문해야 해?", "start": null, "end": null, "evidence": ""}
+{"file": "holdout01.wav", "question": "지하철 노선을 확인할 때 쓰는 앱 이름이 뭐야?", "start": null, "end": null, "evidence": ""}
+{"file": "holdout02.wav", "question": "주말에 놀러 오는 언니가 보통 언제 와서 언제 돌아가?", "start": 3.443, "end": 9.046, "evidence": "금요일 늦게 왔다가 일요일 오전에 돌아간다."}
+{"file": "holdout02.wav", "question": "둘이 많이 먹은 걸 후회한 날 밤에는 뭘 했대?", "start": 37.314, "end": 44.85, "evidence": "음악을 틀어 놓고 함께 춤을 췄다."}
+{"file": "holdout02.wav", "question": "요리 좋아하는 언니가 예전에 따로 배운 건 뭐였어?", "start": 67.521, "end": 71.257, "evidence": "제빵을 배웠다."}
+{"file": "holdout02.wav", "question": "욕실 청소처럼 힘이 드는 집안일은 주로 누가 맡아?", "start": 125.255, "end": 130.519, "evidence": "아버지가 맡는다."}
+{"file": "holdout02.wav", "question": "언니와 가장 최근에 같이 본 영화 제목이 뭐였어?", "start": null, "end": null, "evidence": ""}
+{"file": "holdout02.wav", "question": "분리수거는 일주일에 몇 번씩 해?", "start": null, "end": null, "evidence": ""}
+{"file": "holdout03.wav", "question": "코제트 어머니를 연기해서 칭찬받은 배우가 누구야?", "start": 26.589, "end": 35.101, "evidence": "앤 해서웨이."}
+{"file": "holdout03.wav", "question": "장발장과 자베르의 관계를 영화가 어떻게 잘 그려 냈다고 했어?", "start": 52.879, "end": 62.23, "evidence": "두 사람이 대립하는 감정과 서로 쫓고 쫓기는 모습을 잘 담았다."}
+{"file": "holdout03.wav", "question": "남편은 원작과 비교해서 영화의 각색을 어떻게 평가했어?", "start": 79.721, "end": 84.653, "evidence": "원작을 왜곡했다고 비판했다."}
+{"file": "holdout03.wav", "question": "요새는 한 해에 영화 몇 편 정도 본대?", "start": 118.457, "end": 127.504, "evidence": "네다섯 편 정도."}
+{"file": "holdout03.wav", "question": "코제트 어머니 역을 맡은 배우가 받았다는 상 이름은 뭐야?", "start": null, "end": null, "evidence": ""}
+{"file": "holdout03.wav", "question": "부부가 이 영화를 함께 본 건 몇 월이야?", "start": null, "end": null, "evidence": ""}
+{"file": "holdout04.wav", "question": "운동 기구로 자전거를 탈 때 미리 설정하는 두 항목은 뭐야?", "start": 32.505, "end": 40.53, "evidence": "언덕의 정도와 속도."}
+{"file": "holdout04.wav", "question": "밖에서 타는 것과 실내에서 타는 건 재미가 몇 배나 차이 난다고 했어?", "start": 49.306, "end": 52.711, "evidence": "백 배, 또는 백 배 이상이라고 표현했다."}
+{"file": "holdout04.wav", "question": "연인들이 빌린 자전거를 타다가 왜 갑자기 멈춘대?", "start": 93.981, "end": 100.795, "evidence": "전화를 받으려고 갑자기 선다."}
+{"file": "holdout04.wav", "question": "자전거로 앞사람을 추월할 때 어떻게 신호를 보내라고 했어?", "start": 117.48, "end": 121.613, "evidence": "소리를 내서 미리 알린다."}
+{"file": "holdout04.wav", "question": "헬스장에서 실내 자전거를 한 번에 몇 분씩 타?", "start": null, "end": null, "evidence": ""}
+{"file": "holdout04.wav", "question": "자전거 도로에서 통행을 안내하는 표지판은 무슨 색이래?", "start": null, "end": null, "evidence": ""}

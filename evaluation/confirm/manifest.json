@@ -1,0 +1,123 @@
+{
+  "origin": "https://www.openslr.org/113/",
+  "license": "CC BY-NC 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "archives_sha256": {
+    "label.tgz": "63c3f8ffa6976307a732689d6c5be7b2db4ec20f14bf276faf98c886add0d24b",
+    "sound.tgz": "62809cbc76651c857f0d1042f7d8678eb53eaf070bd19c91430a4db5b4eb2e30"
+  },
+  "dataset_version": "oto-seoul-confirm-v1",
+  "questions_sha256": {
+    "confirm": "fbf40a1eda12ef2867707eded163d0c52ed9018b09891d2b836129ae02b9d96c"
+  },
+  "clips": {
+    "confirm01.wav": {
+      "source": "s12m23f3",
+      "begin": 183,
+      "duration": 124,
+      "topic": "일과 카페 운영",
+      "intervals": [
+        [
+          201,
+          207
+        ],
+        [
+          241,
+          241
+        ],
+        [
+          247,
+          253
+        ],
+        [
+          290,
+          296
+        ],
+        null
+      ],
+      "flac_sha256": "e3b85632412dbe847d7e7bbaa77a7498356fd4dfb594a537fefb4167da390bb5",
+      "wav_sha256": "9e7a820ab128ffb9030738a8c56a08c58324250fa8eee778152649a1f52b705a"
+    },
+    "confirm02.wav": {
+      "source": "s17f24f2",
+      "begin": 330,
+      "duration": 121,
+      "topic": "분리수거와 주택 생활",
+      "intervals": [
+        [
+          310,
+          310
+        ],
+        [
+          325,
+          327
+        ],
+        [
+          367,
+          367
+        ],
+        [
+          373,
+          375
+        ],
+        null
+      ],
+      "flac_sha256": "8e0b0dd818ff86d68987088ea4c12d506ca18916bf702d388c4b4e895f84bc3b",
+      "wav_sha256": "cbaa544e1158688a2f85d225d245506df0bee9eeca1d3ac2ffcf2962b7ac3c48"
+    },
+    "confirm03.wav": {
+      "source": "s26f32f3",
+      "begin": 234,
+      "duration": 120,
+      "topic": "언어 수업과 학습 변화",
+      "intervals": [
+        [
+          241,
+          249
+        ],
+        [
+          254,
+          254
+        ],
+        [
+          257,
+          257
+        ],
+        [
+          325,
+          329
+        ],
+        null
+      ],
+      "flac_sha256": "5f379b1530796276cca4edaf90a4017edd3d59f3b056d065604039c46202bf1c",
+      "wav_sha256": "2928f715174fd2c07e914343d4837c1be86b22fef6ebd0fb0203babf1493fc3c"
+    },
+    "confirm04.wav": {
+      "source": "s22m37m4",
+      "begin": 0,
+      "duration": 123,
+      "topic": "신도시의 주거와 교통",
+      "intervals": [
+        [
+          2,
+          2
+        ],
+        [
+          41,
+          43
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          87,
+          87
+        ],
+        null
+      ],
+      "flac_sha256": "bcd135c775e2c0f2618ac21b4df41e255e6e8c34253cb7e1d4bb19c5944b9367",
+      "wav_sha256": "2fb3522fd893355b74854c6d7f6d382ecc8d768bc9659a7b8d15b8d5147b763a"
+    }
+  }
+}

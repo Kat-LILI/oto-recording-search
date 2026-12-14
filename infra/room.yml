@@ -1,0 +1,419 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Oto course demo. Isolated Seoul stack, one worker, S3 journal and an SQS standard queue.
+Parameters:
+  DeploymentApproval:
+    Type: String
+    Description: No default. Only set after the owner authorizes AWS resource use and charges including credits.
+    AllowedValues: [ApprovedForThisStack]
+  RoomHash:
+    Type: String
+    NoEcho: true
+    AllowedPattern: '^[a-f0-9]{64}$'
+  Until:
+    Type: String
+    AllowedPattern: '^[0-9]{10}$'
+Rules:
+  SeoulOnly:
+    Assertions:
+      - Assert: !Equals [!Ref 'AWS::Region', ap-northeast-2]
+        AssertDescription: This estimate and runbook are for Seoul only.
+Resources:
+  Images:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Sub '${AWS::StackName}-images'
+      ImageTagMutability: IMMUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      EmptyOnDelete: true
+  Records:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub
+        - '${AWS::StackName}-records-${Suffix}'
+        - Suffix: !Select [0, !Split ['-', !Select [2, !Split ['/', !Ref 'AWS::StackId']]]]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireDemoData
+            Status: Enabled
+            ExpirationInDays: 1
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+  RecordsTls:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Records
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: RequireHttps
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt Records.Arn
+              - !Sub '${Records.Arn}/*'
+            Condition:
+              Bool:
+                'aws:SecureTransport': 'false'
+  WorkQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${AWS::StackName}-jobs'
+      # Standard queue. Do not send the FIFO-only attribute to SQS.
+      SqsManagedSseEnabled: true
+      VisibilityTimeout: 120
+      ReceiveMessageWaitTimeSeconds: 15
+      MessageRetentionPeriod: 604800
+  QueueTls:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref WorkQueue]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: RequireHttps
+            Effect: Deny
+            Principal: '*'
+            Action: 'sqs:*'
+            Resource: !GetAtt WorkQueue.Arn
+            Condition:
+              Bool:
+                'aws:SecureTransport': 'false'
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/${AWS::StackName}/oto'
+      RetentionInDays: 1
+  # Public routing for egress. Ingress only from the private VPC link.
+  Network:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.86.20.0/24
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+  Gateway:
+    Type: AWS::EC2::InternetGateway
+  GatewayLink:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Network
+      InternetGatewayId: !Ref Gateway
+  DemoSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZoneId: apne2-az1
+      VpcId: !Ref Network
+      CidrBlock: 10.86.20.0/26
+      MapPublicIpOnLaunch: false
+  Routes:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Network
+  SubnetRoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref DemoSubnet
+      RouteTableId: !Ref Routes
+  Outbound:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayLink
+    Properties:
+      RouteTableId: !Ref Routes
+      GatewayId: !Ref Gateway
+      DestinationCidrBlock: 0.0.0.0/0
+  TaskSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: One private API Gateway VPC link. Egress TCP 443.
+      VpcId: !Ref Network
+      SecurityGroupIngress: []
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+  PullAndLog:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ecs-tasks.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+              ArnLike:
+                'aws:SourceArn': !Sub 'arn:${AWS::Partition}:ecs:${AWS::Region}:${AWS::AccountId}:*'
+      Policies:
+        - PolicyName: PullImageAndWriteLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:GetDownloadUrlForLayer
+                Resource: !GetAtt Images.Arn
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt LogGroup.Arn
+  Runtime:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ecs-tasks.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+              ArnLike:
+                'aws:SourceArn': !Sub 'arn:${AWS::Partition}:ecs:${AWS::Region}:${AWS::AccountId}:*'
+      Policies:
+        - PolicyName: ReadWriteRecordingsAndDispatch
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Records.Arn
+                Condition:
+                  StringLike:
+                    's3:prefix': ['audio/*', 'jobs/*', 'results/*']
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource:
+                  - !Sub '${Records.Arn}/audio/*'
+                  - !Sub '${Records.Arn}/jobs/*'
+                  - !Sub '${Records.Arn}/results/*'
+              - Effect: Allow
+                Action:
+                  - sqs:SendMessage
+                  - sqs:ReceiveMessage
+                  - sqs:DeleteMessage
+                  - sqs:ChangeMessageVisibility
+                Resource: !GetAtt WorkQueue.Arn
+  Fleet:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: !Ref 'AWS::StackName'
+      ClusterSettings:
+        - Name: containerInsights
+          Value: disabled
+  AppTask:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Ref 'AWS::StackName'
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: '2048'
+      Memory: '4096'
+      RuntimePlatform:
+        CpuArchitecture: X86_64
+        OperatingSystemFamily: LINUX
+      ExecutionRoleArn: !GetAtt PullAndLog.Arn
+      TaskRoleArn: !GetAtt Runtime.Arn
+      ContainerDefinitions:
+        - Name: oto
+          Image: !Sub '${Images.RepositoryUri}:room-351-r2'
+          Essential: true
+          PortMappings:
+            - ContainerPort: 8000
+              Protocol: tcp
+          LinuxParameters:
+            InitProcessEnabled: true
+          Environment:
+            - {Name: OTO_ROOM_ORIGIN, Value: !GetAtt Edge.ApiEndpoint}
+            - {Name: OTO_ROOM_HASH, Value: !Ref RoomHash}
+            - {Name: OTO_ROOM_END, Value: !Ref Until}
+            - {Name: PORT, Value: '8000'}
+            - {Name: OTO_BUCKET, Value: !Ref Records}
+            - {Name: OTO_PREFIX, Value: ''}
+            - {Name: OTO_QUEUE_URL, Value: !Ref WorkQueue}
+            - {Name: OTO_MODELS, Value: /models}
+            - {Name: AWS_REGION, Value: !Ref 'AWS::Region'}
+            - {Name: AWS_DEFAULT_REGION, Value: !Ref 'AWS::Region'}
+            - {Name: PYTHONUNBUFFERED, Value: '1'}
+          HealthCheck:
+            Command:
+              - CMD
+              - python
+              - -c
+              - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/room/internal', timeout=4).close()"
+            Interval: 30
+            Timeout: 6
+            Retries: 3
+            StartPeriod: 120
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref LogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: demo
+              mode: non-blocking
+  LinkSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      VpcId: !Ref Network
+      GroupDescription: Only the classroom VPC link
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 8000
+          ToPort: 8000
+          DestinationSecurityGroupId: !Ref TaskSecurityGroup
+  PrivateTraffic:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref TaskSecurityGroup
+      SourceSecurityGroupId: !Ref LinkSG
+      IpProtocol: tcp
+      FromPort: 8000
+      ToPort: 8000
+  Directory:
+    Type: AWS::ServiceDiscovery::HttpNamespace
+    Properties:
+      Name: !Ref AWS::StackName
+  Registry:
+    Type: AWS::ServiceDiscovery::Service
+    Properties:
+      Name: oto
+      Type: HTTP
+      NamespaceId: !GetAtt Directory.Id
+  Edge:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Ref AWS::StackName
+      ProtocolType: HTTP
+      DisableExecuteApiEndpoint: false
+  PrivateLink:
+    Type: AWS::ApiGatewayV2::VpcLink
+    Properties:
+      Name: !Ref AWS::StackName
+      SecurityGroupIds: [!Ref LinkSG]
+      SubnetIds: [!Ref DemoSubnet]
+  Backend:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Edge
+      ConnectionType: VPC_LINK
+      ConnectionId: !Ref PrivateLink
+      IntegrationType: HTTP_PROXY
+      IntegrationMethod: ANY
+      IntegrationUri: !GetAtt Registry.Arn
+      PayloadFormatVersion: '1.0'
+      TimeoutInMillis: 29000
+      RequestParameters:
+        'overwrite:path': '$request.path'
+  DefaultRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Edge
+      RouteKey: '$default'
+      Target: !Join ['/', ['integrations', !Ref Backend]]
+  Serve:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: DefaultRoute
+    Properties:
+      ApiId: !Ref Edge
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 35
+        ThrottlingRateLimit: 8
+  CleanRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: OnlyThisTemporaryBucket
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Records.Arn
+              - Effect: Allow
+                Action: s3:DeleteObject
+                Resource:
+                  - !Sub '${Records.Arn}/audio/*'
+                  - !Sub '${Records.Arn}/jobs/*'
+                  - !Sub '${Records.Arn}/results/*'
+  CleanOnDelete:
+    Type: AWS::Lambda::Function
+    Properties:
+      Role: !GetAtt CleanRole.Arn
+      Handler: index.handler
+      Runtime: python3.12
+      Timeout: 90
+      MemorySize: 128
+      Environment:
+        Variables:
+          DEMO_BUCKET: !Ref Records
+      Code:
+        ZipFile: |
+          import boto3, os
+          import cfnresponse
+          def handler(event, context):
+              result=cfnresponse.SUCCESS
+              bucket=os.environ["DEMO_BUCKET"]
+              try:
+                  if event["RequestType"]=="Delete":
+                      if event["ResourceProperties"]["ClassBucket"]!=bucket:
+                          raise ValueError("Unexpected temporary bucket")
+                      s3=boto3.client("s3")
+                      for prefix in ("audio/","jobs/","results/"):
+                          for trial in range(12):
+                              keys=s3.list_objects_v2(Bucket=bucket,Prefix=prefix).get("Contents",[])
+                              if not keys:
+                                  break
+                              reply=s3.delete_objects(Bucket=bucket,Delete={"Objects":[{"Key":x["Key"]} for x in keys],"Quiet":True})
+                              if reply.get("Errors"): raise ValueError("cleanup incomplete")
+                          else: raise ValueError("too many items")
+              except Exception:
+                  result=cfnresponse.FAILED
+              cfnresponse.send(event,context,result,{},physicalResourceId="clear-"+bucket)
+  ClearRoom:
+    Type: Custom::RoomBucket
+    DependsOn: RecordsTls
+    Properties:
+      ServiceToken: !GetAtt CleanOnDelete.Arn
+      ServiceTimeout: 150
+      ClassBucket: !Ref Records
+  ExpireDemo:
+    Type: AWS::CloudFormation::WaitCondition
+    DependsOn: Serve
+    CreationPolicy:
+      ResourceSignal:
+        Count: 1
+        Timeout: PT11H
+
+Outputs:
+  Approved: {Value: !Ref DeploymentApproval}

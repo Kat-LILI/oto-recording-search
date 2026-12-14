@@ -1,0 +1,232 @@
+{
+  "dataset_version": "oto-seoul-v1",
+  "origin": "https://www.openslr.org/113/",
+  "license": "CC BY-NC 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "archives_sha256": {
+    "label.tgz": "63c3f8ffa6976307a732689d6c5be7b2db4ec20f14bf276faf98c886add0d24b",
+    "sound.tgz": "62809cbc76651c857f0d1042f7d8678eb53eaf070bd19c91430a4db5b4eb2e30"
+  },
+  "questions_sha256": {
+    "dev": "b145cd39cfc120e65ae2220c9dfd7aaae872c5e7f4b5872cc407f23c6c429660",
+    "test": "2f246e576b58d8d624a3c60a67111d1ae0fbc3211a06bdaa9a10d8a933441ae9"
+  },
+  "clips": {
+    "dev01.wav": {
+      "source": "s11m25f3",
+      "begin": 1.2,
+      "duration": 120,
+      "topic": "문학 수업과 조교 업무",
+      "intervals": [
+        [
+          6,
+          6
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          71,
+          71
+        ],
+        null
+      ],
+      "flac_sha256": "309f8ef4909208ca88b9778ca255de1d9b9ce9f568ebb443c05c1d8260011472",
+      "wav_sha256": "a2f089fecba21366840f57b7647ca5e6f393fd40a3ddefa0a53f16f91e432e6d"
+    },
+    "dev02.wav": {
+      "source": "s16f22m6",
+      "begin": 90,
+      "duration": 121,
+      "topic": "연극과 영화의 차이",
+      "intervals": [
+        [
+          97,
+          99
+        ],
+        [
+          142,
+          150
+        ],
+        [
+          164,
+          166
+        ],
+        [
+          191,
+          195
+        ],
+        null
+      ],
+      "flac_sha256": "16b9e1f3d04f7254e5fbf526115fca1a3bcbecddc077df328e0a157f112d6641",
+      "wav_sha256": "2d5668a7300388b309a6005ebcb62eac4de912613d114e2e2040009d87155d07"
+    },
+    "dev03.wav": {
+      "source": "s18f27m3",
+      "begin": 0,
+      "duration": 144,
+      "topic": "일본에서 인상 깊었던 풍경",
+      "intervals": [
+        [
+          9,
+          9
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          66,
+          66
+        ],
+        null
+      ],
+      "flac_sha256": "ed290a52f21a8663d0fd52becf898882ceeb339326365f8f8678e091764a7032",
+      "wav_sha256": "68a89a6e36c0a65868d0cf3b6c812eb5d2e672715bdf7cddc5addbe26c013855"
+    },
+    "dev04.wav": {
+      "source": "s21m31m2",
+      "begin": 135,
+      "duration": 120,
+      "topic": "국내 배낭여행 계획과 비용",
+      "intervals": [
+        [
+          141,
+          141
+        ],
+        [
+          199,
+          203
+        ],
+        [
+          213,
+          215
+        ],
+        [
+          226,
+          226
+        ],
+        null
+      ],
+      "flac_sha256": "f749b7ae79d88af61d0903de34e55462368134ebf85e5289f7f296b19c188976",
+      "wav_sha256": "7f530f0ce7187e1e1b3c11352937afc255f969d5619fbc6a29bcac0e07d85cd1"
+    },
+    "test01.wav": {
+      "source": "s13m26m2",
+      "begin": 3.5,
+      "duration": 126,
+      "topic": "필리핀 여행지 선택",
+      "intervals": [
+        [
+          13,
+          13
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          62,
+          62
+        ],
+        null
+      ],
+      "flac_sha256": "670f04a29807037c8c9f6d7b8f7b0be8d41802707e290bed058760cddced563a",
+      "wav_sha256": "88c2ec73b896c281c861b979be25a774cfc60c353aadd319f6be6d6b76a6c194"
+    },
+    "test02.wav": {
+      "source": "s19f24f2",
+      "begin": 0,
+      "duration": 123,
+      "topic": "차를 마시는 습관",
+      "intervals": [
+        [
+          8,
+          12
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          77,
+          77
+        ],
+        null
+      ],
+      "flac_sha256": "71017e92c0eaa215217160bebc7a9fd774b0140264fbe805b13983e4708a68ba",
+      "wav_sha256": "73b72f4a7afddc4337cb1a3b4d8be544fc84c5613998956c6606e83944a0764d"
+    },
+    "test03.wav": {
+      "source": "s24m36f2",
+      "begin": 219,
+      "duration": 126,
+      "topic": "집안일과 대화",
+      "intervals": [
+        [
+          252,
+          252
+        ],
+        [
+          289,
+          296
+        ],
+        [
+          342,
+          345
+        ],
+        [
+          389,
+          398
+        ],
+        null
+      ],
+      "flac_sha256": "058cd3938ea72f2e60ee843e01b4cdfa568489d45bdeb2ec23a2632c6d7ed1b4",
+      "wav_sha256": "320c5232cae13e7dd99f8d8dde0dd7e805a4015b8c520e061632d4c73d02df88"
+    },
+    "test04.wav": {
+      "source": "s29f37m5",
+      "begin": 69,
+      "duration": 160,
+      "topic": "단체 연락과 소셜 미디어",
+      "intervals": [
+        [
+          41,
+          45
+        ],
+        [
+          67,
+          69
+        ],
+        [
+          77,
+          81
+        ],
+        [
+          115,
+          115
+        ],
+        null
+      ],
+      "flac_sha256": "c26ce9a3abab57347223eccd5c276fdc12b86ec354736869b9aaf0f72ea8d54e",
+      "wav_sha256": "07de59143e3f1fa9b91b921a3f18aea19f5d2d2229996008604e693d6cc35553"
+    }
+  }
+}

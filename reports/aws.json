@@ -1,0 +1,76 @@
+{
+  "region": "ap-northeast-2",
+  "version": "3.5.1",
+  "date_kst": "2026-12-14",
+  "runtime": {
+    "type": "FARGATE",
+    "vcpu": 2,
+    "memory_mib": 4096
+  },
+  "source": "Two-minute synthetic exhibition meeting rendered to AAC in M4A, one speaker.",
+  "duration_s": 120,
+  "model_version": "v3.5-4e5316559021-23882114",
+  "input_sha256": "5eab0d776e6229efc1aba7ddb14287549912a991b2bdf48a9dfb966b98c64a10",
+  "time_to_ready_ms": 23309,
+  "processing_ms": 21555,
+  "question": "최종 영상은 언제까지 올려야 해?",
+  "answer_segment": "최종 영상은 목요일 오후 6시까지 공유 폴더에 올려주시면 됩니다.",
+  "playback_s": 68.48,
+  "s3_range_status": 206,
+  "storage": [
+    {
+      "path": "audio/{id}.m4a",
+      "bytes": 925792
+    },
+    {
+      "path": "audio/{id}.play.wav",
+      "bytes": 3840044
+    },
+    {
+      "path": "jobs/{id}.json",
+      "bytes": 383
+    },
+    {
+      "path": "results/{id}.json",
+      "bytes": 191943
+    }
+  ],
+  "events": [
+    {
+      "action": "upload",
+      "request_prefix": "b7ef302f",
+      "verb": "POST",
+      "path": "/recordings",
+      "status": 202,
+      "server_ms": 285,
+      "error": null
+    },
+    {
+      "action": "search",
+      "request_prefix": "ca7a740f",
+      "verb": "POST",
+      "path": "/recordings/{id}/search",
+      "status": 200,
+      "server_ms": 109,
+      "error": null
+    },
+    {
+      "action": "reopen",
+      "request_prefix": "ba13f0fb",
+      "verb": "GET",
+      "path": "/recordings/{id}",
+      "status": 200,
+      "server_ms": 51,
+      "error": null
+    },
+    {
+      "action": "invalid_wav",
+      "request_prefix": "6c8e3b7e",
+      "verb": "POST",
+      "path": "/recordings",
+      "status": 422,
+      "server_ms": 1,
+      "error": "DECODE_FAILED"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Temporary service discovery record for one private classroom task
+Parameters:
+  Service:
+    Type: String
+    AllowedPattern: '^srv-[a-z0-9]+$'
+  Address:
+    Type: String
+    AllowedPattern: '^10[.]86[.]20[.][0-9]{1,2}$'
+Resources:
+  Classroom:
+    Type: AWS::ServiceDiscovery::Instance
+    Properties:
+      InstanceId: oto-classroom
+      ServiceId: !Ref Service
+      InstanceAttributes:
+        AWS_INSTANCE_IPV4: !Ref Address
+        AWS_INSTANCE_PORT: '8000'
+  ExpireRecord:
+    Type: AWS::CloudFormation::WaitCondition
+    DependsOn: Classroom
+    CreationPolicy:
+      ResourceSignal:
+        Count: 1
+        Timeout: PT11H

@@ -1,0 +1,15 @@
+**
+!app/
+!app/**
+!requirements.txt
+!models.lock.json
+!scripts/
+!scripts/models.py
+!models/
+!models/**
+**/__pycache__
+**/*.pyc
+
+!scripts/configure_samples.py
+!tests/
+!tests/test_*.py

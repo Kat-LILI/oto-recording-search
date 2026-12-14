@@ -1,0 +1,573 @@
+{
+  "dataset": "holdout",
+  "label_sha256": "60f5ac01b81484ae9435d9d3a317df2722673d6a43151c21c317fb872afc9da6",
+  "model_version": "v3.5-4e5316559021-23882114",
+  "environment": "3.5.1 local isolated, 2 CPU 4 GiB",
+  "storage": "local",
+  "started_at": "2026-12-13T20:19:36.415246+00:00",
+  "files": [
+    {
+      "file": "holdout01.wav",
+      "audio_sha256": "533142786992cf9089936418260d430cb13824b59eb5a995f621dc39ea47ad7d",
+      "upload_status": 202,
+      "reused": false,
+      "wall_ms": 11719,
+      "segments": 35,
+      "duration_seconds": 124.0,
+      "asr_ms": 10023,
+      "index_ms": 1124,
+      "processing_ms": 11226,
+      "attempts": 1
+    },
+    {
+      "file": "holdout02.wav",
+      "audio_sha256": "9b07dff07a310274fa5c2b5664d7e1b490c61ea6fa59069acfa24c4114ed8943",
+      "upload_status": 202,
+      "reused": false,
+      "wall_ms": 20906,
+      "segments": 26,
+      "duration_seconds": 133.0,
+      "asr_ms": 19690,
+      "index_ms": 934,
+      "processing_ms": 20653,
+      "attempts": 1
+    },
+    {
+      "file": "holdout03.wav",
+      "audio_sha256": "d557801a52eb550301d067861e29b16273e80a39eaa08589bcbb0db8ddf93628",
+      "upload_status": 202,
+      "reused": false,
+      "wall_ms": 12594,
+      "segments": 34,
+      "duration_seconds": 131.0,
+      "asr_ms": 11561,
+      "index_ms": 877,
+      "processing_ms": 12466,
+      "attempts": 1
+    },
+    {
+      "file": "holdout04.wav",
+      "audio_sha256": "6f1f33904061e15703d4e657644f5d088bf6c7293049f36b5df49e77b215d6c3",
+      "upload_status": 202,
+      "reused": false,
+      "wall_ms": 16672,
+      "segments": 43,
+      "duration_seconds": 125.0,
+      "asr_ms": 15408,
+      "index_ms": 947,
+      "processing_ms": 16385,
+      "attempts": 1
+    }
+  ],
+  "records": [
+    {
+      "number": 1,
+      "file": "holdout01.wav",
+      "search_ms": 16,
+      "absent": false,
+      "first_hit": 3,
+      "delta_s": 0.751,
+      "candidates": [
+        {
+          "segment_id": 6,
+          "start": 19.84,
+          "end": 22.52,
+          "playback_start": 19.54,
+          "score": 0.86153,
+          "overlap": 0.651
+        },
+        {
+          "segment_id": 20,
+          "start": 75.76,
+          "end": 78.46,
+          "playback_start": 75.46,
+          "score": 0.85749,
+          "overlap": 0
+        },
+        {
+          "segment_id": 7,
+          "start": 22.92,
+          "end": 29.92,
+          "playback_start": 22.62,
+          "score": 0.85475,
+          "overlap": 2.695
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "file": "holdout01.wav",
+      "search_ms": 15,
+      "absent": false,
+      "first_hit": 1,
+      "delta_s": 0.474,
+      "candidates": [
+        {
+          "segment_id": 17,
+          "start": 63.78,
+          "end": 67.34,
+          "playback_start": 63.48,
+          "score": 0.88351,
+          "overlap": 3.386
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "file": "holdout01.wav",
+      "search_ms": 16,
+      "absent": false,
+      "first_hit": 1,
+      "delta_s": 0.687,
+      "candidates": [
+        {
+          "segment_id": 27,
+          "start": 95.24,
+          "end": 97.88,
+          "playback_start": 94.94,
+          "score": 0.87328,
+          "overlap": 2.253
+        },
+        {
+          "segment_id": 28,
+          "start": 98.52,
+          "end": 101.68,
+          "playback_start": 98.22,
+          "score": 0.85055,
+          "overlap": 3.138
+        },
+        {
+          "segment_id": 29,
+          "start": 101.68,
+          "end": 103.44,
+          "playback_start": 101.38,
+          "score": 0.84366,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "file": "holdout01.wav",
+      "search_ms": 16,
+      "absent": false,
+      "first_hit": 1,
+      "delta_s": 3.799,
+      "candidates": [
+        {
+          "segment_id": 34,
+          "start": 119.78,
+          "end": 122.12,
+          "playback_start": 119.48,
+          "score": 0.85606,
+          "overlap": 2.247
+        },
+        {
+          "segment_id": 33,
+          "start": 116.4,
+          "end": 119.54,
+          "playback_start": 116.1,
+          "score": 0.84867,
+          "overlap": 3.14
+        },
+        {
+          "segment_id": 7,
+          "start": 22.92,
+          "end": 29.92,
+          "playback_start": 22.62,
+          "score": 0.83,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "file": "holdout01.wav",
+      "search_ms": 14,
+      "absent": true,
+      "rejected": true,
+      "candidates": []
+    },
+    {
+      "number": 6,
+      "file": "holdout01.wav",
+      "search_ms": 21,
+      "absent": true,
+      "rejected": false,
+      "candidates": [
+        {
+          "segment_id": 31,
+          "start": 107.52,
+          "end": 113.18,
+          "playback_start": 107.22,
+          "score": 0.8697
+        },
+        {
+          "segment_id": 32,
+          "start": 114.06,
+          "end": 116.4,
+          "playback_start": 113.76,
+          "score": 0.83554
+        },
+        {
+          "segment_id": 24,
+          "start": 88.88,
+          "end": 91.28,
+          "playback_start": 88.58,
+          "score": 0.83206
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "file": "holdout02.wav",
+      "search_ms": 15,
+      "absent": false,
+      "first_hit": 1,
+      "delta_s": 0.663,
+      "candidates": [
+        {
+          "segment_id": 0,
+          "start": 3.08,
+          "end": 11.06,
+          "playback_start": 2.78,
+          "score": 0.86535,
+          "overlap": 5.603
+        },
+        {
+          "segment_id": 3,
+          "start": 27.88,
+          "end": 32.62,
+          "playback_start": 27.58,
+          "score": 0.84115,
+          "overlap": 0
+        },
+        {
+          "segment_id": 1,
+          "start": 11.16,
+          "end": 18.16,
+          "playback_start": 10.86,
+          "score": 0.8306,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "file": "holdout02.wav",
+      "search_ms": 31,
+      "absent": false,
+      "first_hit": 1,
+      "delta_s": 2.574,
+      "candidates": [
+        {
+          "segment_id": 5,
+          "start": 35.04,
+          "end": 42.82,
+          "playback_start": 34.74,
+          "score": 0.90939,
+          "overlap": 5.506
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "file": "holdout02.wav",
+      "search_ms": 24,
+      "absent": false,
+      "first_hit": 2,
+      "delta_s": 1.239,
+      "candidates": [
+        {
+          "segment_id": 7,
+          "start": 48.6,
+          "end": 54.08,
+          "playback_start": 48.3,
+          "score": 0.88436,
+          "overlap": 0
+        },
+        {
+          "segment_id": 12,
+          "start": 69.06,
+          "end": 71.14,
+          "playback_start": 68.76,
+          "score": 0.87331,
+          "overlap": 2.08
+        },
+        {
+          "segment_id": 3,
+          "start": 27.88,
+          "end": 32.62,
+          "playback_start": 27.58,
+          "score": 0.87103,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "file": "holdout02.wav",
+      "search_ms": 26,
+      "absent": false,
+      "first_hit": 1,
+      "delta_s": 0.295,
+      "candidates": [
+        {
+          "segment_id": 25,
+          "start": 125.26,
+          "end": 131.62,
+          "playback_start": 124.96,
+          "score": 0.83178,
+          "overlap": 5.259
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "file": "holdout02.wav",
+      "search_ms": 25,
+      "absent": true,
+      "rejected": true,
+      "candidates": []
+    },
+    {
+      "number": 12,
+      "file": "holdout02.wav",
+      "search_ms": 19,
+      "absent": true,
+      "rejected": true,
+      "candidates": []
+    },
+    {
+      "number": 13,
+      "file": "holdout03.wav",
+      "search_ms": 18,
+      "absent": false,
+      "first_hit": null,
+      "delta_s": null,
+      "candidates": []
+    },
+    {
+      "number": 14,
+      "file": "holdout03.wav",
+      "search_ms": 20,
+      "absent": false,
+      "first_hit": null,
+      "delta_s": null,
+      "candidates": []
+    },
+    {
+      "number": 15,
+      "file": "holdout03.wav",
+      "search_ms": 21,
+      "absent": false,
+      "first_hit": null,
+      "delta_s": null,
+      "candidates": [
+        {
+          "segment_id": 19,
+          "start": 92.56,
+          "end": 96.5,
+          "playback_start": 92.26,
+          "score": 0.8452,
+          "overlap": 0
+        },
+        {
+          "segment_id": 3,
+          "start": 16.74,
+          "end": 24.12,
+          "playback_start": 16.44,
+          "score": 0.83897,
+          "overlap": 0
+        },
+        {
+          "segment_id": 22,
+          "start": 101.0,
+          "end": 103.54,
+          "playback_start": 100.7,
+          "score": 0.83736,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "file": "holdout03.wav",
+      "search_ms": 19,
+      "absent": false,
+      "first_hit": null,
+      "delta_s": null,
+      "candidates": []
+    },
+    {
+      "number": 17,
+      "file": "holdout03.wav",
+      "search_ms": 17,
+      "absent": true,
+      "rejected": false,
+      "candidates": [
+        {
+          "segment_id": 4,
+          "start": 24.5,
+          "end": 28.36,
+          "playback_start": 24.2,
+          "score": 0.83587
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "file": "holdout03.wav",
+      "search_ms": 18,
+      "absent": true,
+      "rejected": true,
+      "candidates": []
+    },
+    {
+      "number": 19,
+      "file": "holdout04.wav",
+      "search_ms": 20,
+      "absent": false,
+      "first_hit": 2,
+      "delta_s": 1.435,
+      "candidates": [
+        {
+          "segment_id": 26,
+          "start": 70.72,
+          "end": 78.46,
+          "playback_start": 70.42,
+          "score": 0.86624,
+          "overlap": 0
+        },
+        {
+          "segment_id": 15,
+          "start": 34.24,
+          "end": 37.08,
+          "playback_start": 33.94,
+          "score": 0.83973,
+          "overlap": 2.84
+        },
+        {
+          "segment_id": 31,
+          "start": 93.48,
+          "end": 96.66,
+          "playback_start": 93.18,
+          "score": 0.83668,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "file": "holdout04.wav",
+      "search_ms": 20,
+      "absent": false,
+      "first_hit": 2,
+      "delta_s": 0.706,
+      "candidates": [
+        {
+          "segment_id": 0,
+          "start": 0.0,
+          "end": 2.94,
+          "playback_start": 0,
+          "score": 0.8881,
+          "overlap": 0
+        },
+        {
+          "segment_id": 19,
+          "start": 48.9,
+          "end": 51.48,
+          "playback_start": 48.6,
+          "score": 0.87804,
+          "overlap": 2.174
+        },
+        {
+          "segment_id": 21,
+          "start": 53.02,
+          "end": 53.62,
+          "playback_start": 52.72,
+          "score": 0.86318,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "file": "holdout04.wav",
+      "search_ms": 19,
+      "absent": false,
+      "first_hit": 1,
+      "delta_s": 0.801,
+      "candidates": [
+        {
+          "segment_id": 31,
+          "start": 93.48,
+          "end": 96.66,
+          "playback_start": 93.18,
+          "score": 0.90351,
+          "overlap": 2.679
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "file": "holdout04.wav",
+      "search_ms": 20,
+      "absent": false,
+      "first_hit": 3,
+      "delta_s": 0.28,
+      "candidates": [
+        {
+          "segment_id": 31,
+          "start": 93.48,
+          "end": 96.66,
+          "playback_start": 93.18,
+          "score": 0.85671,
+          "overlap": 0
+        },
+        {
+          "segment_id": 26,
+          "start": 70.72,
+          "end": 78.46,
+          "playback_start": 70.42,
+          "score": 0.85487,
+          "overlap": 0
+        },
+        {
+          "segment_id": 39,
+          "start": 117.5,
+          "end": 118.56,
+          "playback_start": 117.2,
+          "score": 0.85211,
+          "overlap": 1.06
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "file": "holdout04.wav",
+      "search_ms": 17,
+      "absent": true,
+      "rejected": true,
+      "candidates": []
+    },
+    {
+      "number": 24,
+      "file": "holdout04.wav",
+      "search_ms": 17,
+      "absent": true,
+      "rejected": true,
+      "candidates": []
+    }
+  ],
+  "summary": {
+    "positive": 16,
+    "hit_at_1": 7,
+    "hit_at_3": 12,
+    "negative": 8,
+    "rejected": 6,
+    "hit_seek_le_3s": 11,
+    "hit_median_seek_error_s": 0.728,
+    "hit_max_seek_error_s": 3.799
+  }
+}
